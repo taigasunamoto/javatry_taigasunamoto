@@ -15,6 +15,8 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
+import java.time.LocalTime;
+
 /**
  * @author jflute
  */
@@ -25,6 +27,7 @@ public class Ticket {
     //                                                                           =========
     private final int displayPrice; // written on ticket, park guest can watch this
     private final TicketType ticketType;
+    private final UsableTimeSlot usableTimeSlot;
     private int remainingDays; // one doInPark() call consumes one day
 
     // ===================================================================================
@@ -35,17 +38,29 @@ public class Ticket {
     }
 
     public Ticket(int displayPrice, TicketType ticketType) {
+        this(displayPrice, ticketType, UsableTimeSlot.ALL_DAY);
+    }
+
+    public Ticket(int displayPrice, TicketType ticketType, UsableTimeSlot usableTimeSlot) {
         this.displayPrice = displayPrice;
         this.ticketType = ticketType;
+        this.usableTimeSlot = usableTimeSlot;
         this.remainingDays = ticketType.getUsableDays();
     }
 
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
-    public void doInPark() {
+    public void doInPark() { //互換性維持
+        doInPark(LocalTime.now());
+    }
+
+    public void doInPark(LocalTime entryTime) { //テストできるように任意の時間を指定できるメソッドも
         if (remainingDays <= 0) {
             throw new IllegalStateException("Already in park by this ticket: displayedPrice=" + displayPrice);
+        }
+        if (!usableTimeSlot.isUsableAt(entryTime)) {
+            throw new IllegalStateException("Ticket cannot be used at this time: entryTime=" + entryTime + ", usableTimeSlot=" + usableTimeSlot);
         }
         --remainingDays;
     }
@@ -59,6 +74,10 @@ public class Ticket {
 
     public TicketType getTicketType() {
         return ticketType;
+    }
+
+    public UsableTimeSlot getUsableTimeSlot() {
+        return usableTimeSlot;
     }
 
     public boolean isAlreadyIn() {

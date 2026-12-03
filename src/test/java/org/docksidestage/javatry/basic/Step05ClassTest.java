@@ -15,6 +15,8 @@
  */
 package org.docksidestage.javatry.basic;
 
+import java.time.LocalTime;
+
 import org.docksidestage.bizfw.basic.buyticket.Ticket;
 import org.docksidestage.bizfw.basic.buyticket.TicketBooth;
 import org.docksidestage.bizfw.basic.buyticket.TicketBooth.TicketShortMoneyException;
@@ -268,7 +270,35 @@ public class Step05ClassTest extends PlainTestCase {
      * (NightOnlyTwoDayPassport (金額は7400) のチケットも買えるようにしましょう。夜しか使えないようにしましょう)
      */
     public void test_class_moreFix_wonder_night() {
-        // your confirmation code here
+        TicketBooth booth = new TicketBooth();
+        TicketBuyResult buyResult = booth.buyNightOnlyTwoDayPassport(10000);
+        Ticket nightOnlyTwoDayPassport = buyResult.getTicket();
+        log(nightOnlyTwoDayPassport.getTicketType()); // should be TWO_DAY
+        log(nightOnlyTwoDayPassport.getUsableTimeSlot()); // should be NIGHT_ONLY
+        log(nightOnlyTwoDayPassport.getDisplayPrice()); // should be 7400
+        log(buyResult.getChange()); // should be 2600
+        log(booth.getSalesProceeds()); // should be 7400
+        log(booth.getQuantity()); // should be 9
+
+        try {
+            nightOnlyTwoDayPassport.doInPark(LocalTime.of(17, 59));
+            fail("Night-only passport should be rejected before 18:00");
+        } catch (IllegalStateException continued) {
+            log(continued.getMessage()); // should be rejected because of the entry time
+        }
+
+        nightOnlyTwoDayPassport.doInPark(LocalTime.of(18, 0)); // first day
+        log(nightOnlyTwoDayPassport.isAlreadyIn()); // should be false
+        nightOnlyTwoDayPassport.doInPark(LocalTime.of(19, 0)); // second day
+        log(nightOnlyTwoDayPassport.isAlreadyIn()); // should be true
+        //現状同じ日に2回入ることができる仕様
+
+        try {
+            nightOnlyTwoDayPassport.doInPark(LocalTime.of(19, 0)); // third day
+            fail("Night-only passport should be rejected after two uses");
+        } catch (IllegalStateException continued) {
+            log(continued.getMessage()); // should be rejected because both days were used
+        }
     }
 
     // ===================================================================================

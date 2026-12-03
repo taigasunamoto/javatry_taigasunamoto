@@ -27,6 +27,7 @@ public class TicketBooth {
     private static final int ONE_DAY_PRICE = 7400; // when 2019/06/15
     private static final int TWO_DAY_PRICE = 13200;
     private static final int FOUR_DAY_PRICE = 22400;
+    private static final int NIGHT_ONLY_TWO_DAY_PRICE = 7400; //料金に対して時間帯という概念を持たせたくない...
 
     // ===================================================================================
     //                                                                           Attribute
@@ -77,6 +78,12 @@ public class TicketBooth {
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
         int change = buyPassport(handedMoney, FOUR_DAY_PRICE);
         Ticket ticket = new Ticket(FOUR_DAY_PRICE, TicketType.FOUR_DAY);
+        return new TicketBuyResult(ticket, change);
+    }
+
+    public TicketBuyResult buyNightOnlyTwoDayPassport(Integer handedMoney) {
+        int change = buyPassport(handedMoney, NIGHT_ONLY_TWO_DAY_PRICE);
+        Ticket ticket = new Ticket(NIGHT_ONLY_TWO_DAY_PRICE, TicketType.TWO_DAY, UsableTimeSlot.NIGHT_ONLY);
         return new TicketBuyResult(ticket, change);
     }
 
