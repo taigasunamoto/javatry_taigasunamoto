@@ -106,7 +106,7 @@ public class TicketBooth {
         } else {
             salesProceeds = price;
         }
-        // TODO sunamoto お釣り、文脈でわかるにせよ、ストレートにわかりたい by jflute (2026/10/30)
+        // done sunamoto お釣り、文脈でわかるにせよ、ストレートにわかりたい by jflute (2026/10/30)
         // o 変数に置く (名前付けのための変数)
         // o 横のすらすらコメントでお釣りって書く
         // o JavaDocちゃんと書く (ベター)
