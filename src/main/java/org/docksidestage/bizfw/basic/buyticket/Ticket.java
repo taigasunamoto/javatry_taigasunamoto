@@ -44,10 +44,17 @@ public class Ticket {
         this(displayPrice, TicketType.ONE_DAY);
     }
 
+    // #1on1: AllDay用コンストラクターはなくてもいいかも話 (呼びわけ間違いのおそれ) (2026/12/03)
+    // $互換性を維持、既存コードをあまり修正しないように気にしていた。
+    // まあ匙加減、パッと直せる程度なら、直しちゃったほうが、コードの総合的な見やすさは得られる。
+    // $最後のエクササイズでリファクタリングもあるので、そっちに取ってある。
+
+    // こっちがAllDay用コンストラクター。
     public Ticket(int displayPrice, TicketType ticketType) {
         this(displayPrice, ticketType, UsableTimeSlot.ALL_DAY);
     }
 
+    // こっちがNight用コンストラクター。
     public Ticket(int displayPrice, TicketType ticketType, UsableTimeSlot usableTimeSlot) {
         this.displayPrice = displayPrice;
         this.ticketType = ticketType;
@@ -58,15 +65,37 @@ public class Ticket {
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
+    // #1on1: ここの互換性維持は一番大事Good, publicで色々な人が呼ぶ可能性高いので (2026/12/03)
     public void doInPark() { //互換性維持
         doInPark(LocalTime.now());
     }
 
+    // #1on1: テスト用のメソッドであることをコメントで明示しているGood (2026/12/03)
     public void doInPark(LocalTime entryTime) { //テストできるように任意の時間を指定できるメソッドも
         if (remainingDays <= 0) {
             throw new IllegalStateException("Already in park by this ticket: displayedPrice=" + displayPrice);
         }
         if (!usableTimeSlot.isUsableAt(entryTime)) {
+            // #1on1: いいね、例外メッセージにデバッグ情報を入れているので素晴らしい (2026/12/03)
+            // 例外メッセージ、敬語で満足でもロスロスパターン
+            // https://jflute.hatenadiary.jp/entry/20170804/explossloss
+            // 本番環境だったら、逃すと二度と手に入らない情報かもしれない意識。
+            // throw実装するときに、常にデバッグする人を想像して例外メッセージを設計する。
+            // (続きは、step7にて)
+            //
+            // $セキュリティ面で出しちゃいけないものは？
+            // 個人情報は極力出さないようにって話が一般的。
+            // 識別できるIDみたいなものだけ出す。それで済むのであれば最小限。
+            // 何を見てデバッグするのか？の解像度を上げてピンポイントで出せるのがベター。
+            // 一方で、ログ自体の暗号化やセキュリティのお話とも絡んでくる。
+            // ログもDBと同じようなデータとして考えるやり方もある。
+            //
+            // デバッグの利便性とセキュリティでトレードオフになりがち。
+            // 組織的な話も。本番見れる人を限らせるか？
+            //
+            // なんにせよ、個人がthrowするときに
+            // 「何がデバッグに必要か？」と「何が個人情報か？」を考えること。
+            // これが大事。両方をバランスよく常に考える。これがベスト。
             throw new IllegalStateException("Ticket cannot be used at this time: entryTime=" + entryTime + ", usableTimeSlot=" + usableTimeSlot);
         }
         --remainingDays;
