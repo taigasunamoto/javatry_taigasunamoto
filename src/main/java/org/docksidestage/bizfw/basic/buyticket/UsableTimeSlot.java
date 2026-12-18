@@ -12,6 +12,11 @@ public enum UsableTimeSlot {
     /** Allows entry at any time of day. */
     ALL_DAY(LocalTime.MIDNIGHT),
 
+    // #1on1: コメント内に実際の値は、あまり入れない方が良いかな (2026/12/18)
+    // e.g. Allows entry from the hour through the end of the day.
+    // 実際の値を入れないとあまりにわかりにくいって場面もあるのでケースバイケースだけど、
+    // 基本姿勢はコメントに実際の値は入れずに、指し示す形(the hour)で表現した方が無難。
+    // TODO sunamoto 18がコメント入らないように by jflute (2026/12/18)
     /** Allows entry from 18:00 through the end of the day. */
     NIGHT_ONLY(LocalTime.of(18, 0));
 

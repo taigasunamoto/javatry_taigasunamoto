@@ -40,6 +40,8 @@ public class Ticket {
     // ===================================================================================
     //                                                                         Constructor
     //                                                                         ===========
+    // TODO sunamoto すでに、誰も呼んでいないコンストラクター by jflute (2026/12/18)
+    // そして、これを消すと、AllDay用コンストラクターが今度は誰からも呼ばれなくなる。
     public Ticket(int displayPrice) {
         this(displayPrice, TicketType.ONE_DAY);
     }
@@ -55,6 +57,7 @@ public class Ticket {
     }
 
     // こっちがNight用コンストラクター。
+    // TODO sunamoto Night用と書いてあるけど、すでにdoBuyから呼ばれる汎用コンストラクターになっている by jflute (2026/12/18)
     public Ticket(int displayPrice, TicketType ticketType, UsableTimeSlot usableTimeSlot) {
         this.displayPrice = displayPrice;
         this.ticketType = ticketType;
@@ -71,6 +74,15 @@ public class Ticket {
     }
 
     // #1on1: テスト用のメソッドであることをコメントで明示しているGood (2026/12/03)
+    // #1on1: へんな使われ方を軽減する策 (2026/12/18)
+    // o コメントはJavaDocで書く
+    // o メソッド名をへんてこりんにする
+    // o 非推奨にする
+    // TODO sunamoto 修行#: テスト用のメソッドをpublicで残しておきたくない by jflute (2026/12/18)
+    // コメントがあっても結局使われちゃってへんてこりんな実装をされてしまう可能性がある。
+    // (もちろん、こういうやり方はよくあって、なんとかうまく乗り切ってるところはあるけど、時々やっぱり変なことも起きる)
+    // ただ、UnitTestでは、実行時間に依存せずに安定した動作確認ができるようにしたい。
+    // 二兎を追う者になりましょう。二兎追いたい！
     public void doInPark(LocalTime entryTime) { //テストできるように任意の時間を指定できるメソッドも
         if (isExhausted()) {
             throw new IllegalStateException("Already in park by this ticket: displayedPrice=" + displayPrice);

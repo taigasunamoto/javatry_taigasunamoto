@@ -231,6 +231,13 @@ public class Step05ClassTest extends PlainTestCase {
     }
 
     private void showTicketIfNeeds(Ticket ticket) {
+        // #1on1: nightOnlyTwoDayがここに入ってしまう (2026/12/18)
+        // 正解があるわけではないが、実装者として nightOnly をどうするつもりだったのか？の意図があることが大事。
+        // $typeとして判定しているならよろしくない気がする
+        // 日数で見るifであることを意図するならそれはそれで良い。
+        // TODO sunamoto 決めとして、TwoDayPassport というピンポイントのチケットだけがヒットするようにお願いします by jflute (2026/12/18)
+        // なので、nightOnlyのtwoDayはヒットしちゃいけない、というように。
+        // (種別で考えた時に、普通のtwoDayとnightOnlyのtwoDayは別種別、という決め)
         if (ticket.getTicketType() == TicketType.TWO_DAY) {
             log("two-day passport");
         } else {
@@ -310,6 +317,19 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_yourRefactoring() {
         // your confirmation code here
+        // #1on1: リファクタリングをやれるところまでやりきってみる体験 (2026/12/18)
+        // 実業務だと色々なしがらみから少し妥協したコードでリリースしがち。
+        // だけど、その妥協が正しいって自信持って言えるか？
+        // 期待値(フル状態)を知ってるからこそ、正しい妥協ができる。
+        // 全体像をわかってるから、一つ一つの要素を省くことができる。
+        //
+        // リファクタリングをやれるところまでやりきったら、コードってどうなるのか？
+        // やりきった後に何が得られるのか？
+        // これを想像できるかどうか？で、正しい妥協判断につながる。
+        //
+        // でも、その体験がなかなか得られない。
+        // なので、javatryみたいな研修とか、個人の開発とかがその代わりの体験になる。
+        // コメントも同じ。本気のコメントを一度がっつり書いてみて、実際はうまく妥協する。
     }
 
     /**

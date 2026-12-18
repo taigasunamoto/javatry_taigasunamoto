@@ -15,6 +15,17 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
+// #1on1: AIの書いたコードはいっぱつOK？ (2026/12/18)
+// $基本０。
+// $いったん雑に投げてセルフレビューして、スパイラルに作り上げているスタイルでもある
+// $一発OKを狙おうとしてプロンプトを書こうとすると、そのプロンプト書くのに時間が掛かりそう
+// $新しいモデルが出るので、モデルの性能にまずは任せてみるというのも
+// $まだまだがっつりコード読む、人にも説明する
+// 80点97点を採点できるスキルはまだ必要。
+//
+// スパイラルに作り上げているスタイルは、ものづくりの本質を捉えていると思いました。
+// いいね！
+// プロトタイピングしてるって感じ。
 /**
  * @author jflute
  */
@@ -70,6 +81,10 @@ public class TicketBooth {
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
     public TicketBuyResult buyOneDayPassport(Integer handedMoney) {
+        // TODO sunamoto ONE_, ONE_ が二回出てこないようにしたい by jflute (2026/12/18)
+        // だいぶ最適化されているけど、ここまで来たら、行けるところまで行ってみよう。
+        // 現実、そこまでやるかどうかは、ケースバイケースで、時間の兼ね合いとかあるけど、
+        // 行き着くところがどこまでなのか？を知ることも大事。
         return doBuyPassport(handedMoney, ONE_DAY_PRICE, TicketType.ONE_DAY, UsableTimeSlot.ALL_DAY);
     }
 
