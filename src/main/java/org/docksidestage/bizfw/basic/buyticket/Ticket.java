@@ -72,7 +72,7 @@ public class Ticket {
 
     // #1on1: テスト用のメソッドであることをコメントで明示しているGood (2026/12/03)
     public void doInPark(LocalTime entryTime) { //テストできるように任意の時間を指定できるメソッドも
-        if (remainingDays <= 0) {
+        if (isExhausted()) {
             throw new IllegalStateException("Already in park by this ticket: displayedPrice=" + displayPrice);
         }
         if (!usableTimeSlot.isUsableAt(entryTime)) {
@@ -132,7 +132,11 @@ public class Ticket {
     // // リファクタリングという行為が好きか？ 
     // https://jflute.hatenadiary.jp/entry/20220328/loverefactor
     //
-    public boolean isAlreadyIn() {
+    /**
+     * Checks whether all entries allowed by this ticket have been used.
+     * @return {@code true} if the ticket has no entries remaining.
+     */
+    public boolean isExhausted() {
         return remainingDays <= 0;
     }
 }

@@ -170,9 +170,9 @@ public class Step05ClassTest extends PlainTestCase {
         TicketBooth booth = new TicketBooth();
         Ticket oneDayPassport = booth.buyOneDayPassport(10000);
         log(oneDayPassport.getDisplayPrice()); // should be same as one-day price
-        log(oneDayPassport.isAlreadyIn()); // should be false
+        log(oneDayPassport.isExhausted()); // should be false
         oneDayPassport.doInPark();
-        log(oneDayPassport.isAlreadyIn()); // should be true
+        log(oneDayPassport.isExhausted()); // should be true
     }
 
     // 第6週は一旦ここまで！
@@ -199,18 +199,18 @@ public class Step05ClassTest extends PlainTestCase {
     public void test_class_moreFix_usePluralDays() {
         TicketBooth booth = new TicketBooth();
         Ticket twoDayPassport = booth.buyTwoDayPassport(14000).getTicket();
-        log(twoDayPassport.isAlreadyIn()); // should be false
+        log(twoDayPassport.isExhausted()); // should be false
 
         twoDayPassport.doInPark(); // first day
-        log(twoDayPassport.isAlreadyIn()); // should be false
+        log(twoDayPassport.isExhausted()); // should be false
 
         twoDayPassport.doInPark(); // second day
-        log(twoDayPassport.isAlreadyIn()); // should be true
+        log(twoDayPassport.isExhausted()); // should be true
 
         Ticket oneDayPassport = booth.buyOneDayPassport(10000);
-        log(oneDayPassport.isAlreadyIn()); // should be false
+        log(oneDayPassport.isExhausted()); // should be false
         oneDayPassport.doInPark();
-        log(oneDayPassport.isAlreadyIn()); // should be true
+        log(oneDayPassport.isExhausted()); // should be true
     }
 
     /**
@@ -256,13 +256,13 @@ public class Step05ClassTest extends PlainTestCase {
         log(booth.getQuantity()); // should be 9
 
         fourDayPassport.doInPark(); // first day
-        log(fourDayPassport.isAlreadyIn()); // should be false
+        log(fourDayPassport.isExhausted()); // should be false
         fourDayPassport.doInPark(); // second day
-        log(fourDayPassport.isAlreadyIn()); // should be false
+        log(fourDayPassport.isExhausted()); // should be false
         fourDayPassport.doInPark(); // third day
-        log(fourDayPassport.isAlreadyIn()); // should be false
+        log(fourDayPassport.isExhausted()); // should be false
         fourDayPassport.doInPark(); // fourth day
-        log(fourDayPassport.isAlreadyIn()); // should be true
+        log(fourDayPassport.isExhausted()); // should be true
     }
 
     /**
@@ -288,9 +288,9 @@ public class Step05ClassTest extends PlainTestCase {
         }
 
         nightOnlyTwoDayPassport.doInPark(LocalTime.of(18, 0)); // first day
-        log(nightOnlyTwoDayPassport.isAlreadyIn()); // should be false
+        log(nightOnlyTwoDayPassport.isExhausted()); // should be false
         nightOnlyTwoDayPassport.doInPark(LocalTime.of(19, 0)); // second day
-        log(nightOnlyTwoDayPassport.isAlreadyIn()); // should be true
+        log(nightOnlyTwoDayPassport.isExhausted()); // should be true
         //現状同じ日に2回入ることができる仕様
 
         try {

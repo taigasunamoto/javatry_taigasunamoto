@@ -149,7 +149,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
 
         // *ticket has these properties:
         //int displayPrice = oneDayPrice;
-        //boolean alreadyIn = false;
+        //int remainingDays = 1;
 
         // other processes here...
         // ...
@@ -161,10 +161,10 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         ticket.doInPark();
 
         // *doInPark() has this process:
-        //if (alreadyIn) {
+        //if (isExhausted()) {
         //    throw new IllegalStateException("Already in park by this ticket: displayPrice=" + displayPrice);
         //}
-        //alreadyIn = true;
+        //--remainingDays;
 
         //
         // [final process]
@@ -173,7 +173,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     }
 
     private void saveBuyingHistory(TicketBooth booth, Ticket ticket) {
-        if (ticket.isAlreadyIn()) {
+        if (ticket.isExhausted()) {
             // only logging here (normally e.g. DB insert)
             doShowTicketBooth(booth);
             doShowYourTicket(ticket);
@@ -185,7 +185,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     }
 
     private void doShowYourTicket(Ticket ticket) {
-        log("Your Ticket: displayPrice={}, alreadyIn={}", ticket.getDisplayPrice(), ticket.isAlreadyIn());
+        log("Your Ticket: displayPrice={}, exhausted={}", ticket.getDisplayPrice(), ticket.isExhausted());
     }
 
     // write your memo here:
