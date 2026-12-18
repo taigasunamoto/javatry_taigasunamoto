@@ -168,7 +168,7 @@ public class Step05ClassTest extends PlainTestCase {
     public void test_class_moreFix_return_ticket() {
         // uncomment out after modifying the method
         TicketBooth booth = new TicketBooth();
-        Ticket oneDayPassport = booth.buyOneDayPassport(10000);
+        Ticket oneDayPassport = booth.buyOneDayPassport(10000).getTicket();
         log(oneDayPassport.getDisplayPrice()); // should be same as one-day price
         log(oneDayPassport.isExhausted()); // should be false
         oneDayPassport.doInPark();
@@ -207,7 +207,7 @@ public class Step05ClassTest extends PlainTestCase {
         twoDayPassport.doInPark(); // second day
         log(twoDayPassport.isExhausted()); // should be true
 
-        Ticket oneDayPassport = booth.buyOneDayPassport(10000);
+        Ticket oneDayPassport = booth.buyOneDayPassport(10000).getTicket();
         log(oneDayPassport.isExhausted()); // should be false
         oneDayPassport.doInPark();
         log(oneDayPassport.isExhausted()); // should be true
@@ -219,7 +219,7 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_whetherTicketType() {
         TicketBooth booth = new TicketBooth();
-        Ticket oneDayPassport = booth.buyOneDayPassport(10000);
+        Ticket oneDayPassport = booth.buyOneDayPassport(10000).getTicket();
         showTicketIfNeeds(oneDayPassport); // should be other
         TicketBuyResult buyResult = booth.buyTwoDayPassport(14000);
         Ticket twoDayPassport = buyResult.getTicket();

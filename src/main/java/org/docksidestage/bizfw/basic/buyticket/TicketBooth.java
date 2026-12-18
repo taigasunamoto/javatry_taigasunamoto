@@ -69,8 +69,8 @@ public class TicketBooth {
      * @throws TicketSoldOutException When ticket in booth is sold out.
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
-    public Ticket buyOneDayPassport(Integer handedMoney) {
-        return doBuyPassport(handedMoney, ONE_DAY_PRICE, TicketType.ONE_DAY, UsableTimeSlot.ALL_DAY).getTicket();
+    public TicketBuyResult buyOneDayPassport(Integer handedMoney) {
+        return doBuyPassport(handedMoney, ONE_DAY_PRICE, TicketType.ONE_DAY, UsableTimeSlot.ALL_DAY);
     }
 
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
