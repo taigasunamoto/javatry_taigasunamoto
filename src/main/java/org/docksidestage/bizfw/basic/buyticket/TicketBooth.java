@@ -70,26 +70,19 @@ public class TicketBooth {
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
-        buyPassport(handedMoney, ONE_DAY_PRICE);
-        return new Ticket(ONE_DAY_PRICE, TicketType.ONE_DAY);
+        return doBuyPassport(handedMoney, ONE_DAY_PRICE, TicketType.ONE_DAY, UsableTimeSlot.ALL_DAY).getTicket();
     }
 
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
-        int change = buyPassport(handedMoney, TWO_DAY_PRICE);
-        Ticket ticket = new Ticket(TWO_DAY_PRICE, TicketType.TWO_DAY);
-        return new TicketBuyResult(ticket, change);
+        return doBuyPassport(handedMoney, TWO_DAY_PRICE, TicketType.TWO_DAY, UsableTimeSlot.ALL_DAY);
     }
 
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
-        int change = buyPassport(handedMoney, FOUR_DAY_PRICE);
-        Ticket ticket = new Ticket(FOUR_DAY_PRICE, TicketType.FOUR_DAY);
-        return new TicketBuyResult(ticket, change);
+        return doBuyPassport(handedMoney, FOUR_DAY_PRICE, TicketType.FOUR_DAY, UsableTimeSlot.ALL_DAY);
     }
 
     public TicketBuyResult buyNightOnlyTwoDayPassport(Integer handedMoney) {
-        int change = buyPassport(handedMoney, NIGHT_ONLY_TWO_DAY_PRICE);
-        Ticket ticket = new Ticket(NIGHT_ONLY_TWO_DAY_PRICE, TicketType.TWO_DAY, UsableTimeSlot.NIGHT_ONLY);
-        return new TicketBuyResult(ticket, change);
+        return doBuyPassport(handedMoney, NIGHT_ONLY_TWO_DAY_PRICE, TicketType.TWO_DAY, UsableTimeSlot.NIGHT_ONLY);
     }
 
     // done sunamoto publicのbuyとprivateのbuyを区別するテクニック by jflute (2026/10/30)
@@ -98,7 +91,7 @@ public class TicketBooth {
     // だけど業務ではbuyという言葉しかない。
     // e.g. doBuyPassport(), internalBuyPassport()
     // (jfluteはdoBuy好き)
-    private int buyPassport(Integer handedMoney, int price) {
+    private TicketBuyResult doBuyPassport(Integer handedMoney, int price, TicketType ticketType, UsableTimeSlot usableTimeSlot) {
         if (quantity <= 0) {
             throw new TicketSoldOutException("Sold out");
         }
@@ -120,7 +113,9 @@ public class TicketBooth {
         //  i privateメソッドは比較的小さくなる
         //  i ただこの場合は非常に存在感の大きいprivateメソッド
         //  i そういう場合は費用対効果も高くなるのでJavaDoc書くことも多い
-        return handedMoney - price;
+        int change = handedMoney - price;
+        Ticket ticket = new Ticket(price, ticketType, usableTimeSlot);
+        return new TicketBuyResult(ticket, change);
     }
 
     // #1on1: コメントどこまで書く？AIとの関連 (2026/10/30)
