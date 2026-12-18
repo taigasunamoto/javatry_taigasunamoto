@@ -21,7 +21,7 @@ public enum UsableTimeSlot {
         this.startTime = startTime;
     }
 
-    // TODO sunamoto publicを入れておきましょう。packageスコープでアクセスしてしまっている。 by jflute (2026/12/03)
+    // done sunamoto publicを入れておきましょう。packageスコープでアクセスしてしまっている。 by jflute (2026/12/03)
     // (Javaは、publicなどを省略すると、packageスコープになる: 同じpackageだったらアクセスできる)
     // (物理依存するってところからも、Javaではpackageスコープは避けられがち)
     /**
@@ -29,7 +29,7 @@ public enum UsableTimeSlot {
      * @param entryTime The local time of park entry. (NotNull)
      * @return {@code true} if the entry time is at or after the slot's start time.
      */
-    boolean isUsableAt(LocalTime entryTime) {
+    public boolean isUsableAt(LocalTime entryTime) {
         return entryTime.equals(startTime) || entryTime.isAfter(startTime); //!isBeforeよりこっちの方がわかりやすい
         // #1on1: $チームでもbooleanの反転させるのが避けよう話 (2026/12/03)
         // $条件文は長くなってもシンプルに
